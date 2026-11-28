@@ -61,7 +61,7 @@ Mesma arquitetura com todos os equipamentos ligados: saída pelos dois ISPs atra
 ## 3. Evidências
 
 **Policy CLI-to-WAN com Web Filter e inspeção SSL:**
-![Policy com perfis](docs/img/02-policy-pergis.png)
+![Policy com perfis](docs/img/02-policy-perfis.png)
 
 **Estação `WIN-LAB` no domínio (AD Users and Computers):**
 ![AD Computers](docs/img/03-ad-computers.png)
