@@ -4,7 +4,9 @@ Lab virtual que replica, em escala reduzida, uma arquitetura corporativa: firewa
 
 ## 1. Topologia
 
-![Topologia](docs/img/00-topologia.png)
+### Lab executado (real + simulado)
+
+![Topologia do lab](docs/img/00-topologia.png)
 
 **Real (ligado e configurado):** FGT-PRIMARIO, SW-PRINCIPAL, SRV-AD1 e Win.
 **Simulado (só desenho, desligado e sem configuração):** FGT-SECUNDARIO, SW-CORE-PRIMARIO/SECUNDARIO, SW-DIST1/2, ISP-ONITEL, ISP-VELPRO e as nuvens INTERNET.
@@ -21,6 +23,12 @@ Lab virtual que replica, em escala reduzida, uma arquitetura corporativa: firewa
 | FGT-PRIMARIO `port5` e FGT-SECUNDARIO `port1/port2` ↔ SW-CORE | Simulado | Camada de core |
 | SW-CORE ↔ ISP-ONITEL / ISP-VELPRO ↔ INTERNET | Simulado | Faixas de documentação (RFC 5737) |
 | SW-PRINCIPAL `1/1/5` e `1/1/6` → SW-DIST2 / SW-DIST1; Win `e1` → SW-DIST1 | Simulado | A Win usa só a `e0` |
+
+### Arquitetura simulada (alvo)
+
+![Topologia simulada](docs/img/01-topologiasimulado.png)
+
+Mesma arquitetura com todos os equipamentos ligados: saída pelos dois ISPs através do core, firewall em HA e camada de distribuição. **Não é o ambiente executado**, e serve para mostrar como o lab seria sem as limitações de hardware.
 
 ### Adaptações por falta de hardware
 
@@ -52,11 +60,8 @@ Lab virtual que replica, em escala reduzida, uma arquitetura corporativa: firewa
 
 ## 3. Evidências
 
-**Policies do FortiGate, antes dos perfis:**
-![Policies antes](docs/img/01-policies-antes.png)
-
 **Policy CLI-to-WAN com Web Filter e inspeção SSL:**
-![Policy com perfis](docs/img/02-policy-perfis.png)
+![Policy com perfis](docs/img/02-policy-pergis.png)
 
 **Estação `WIN-LAB` no domínio (AD Users and Computers):**
 ![AD Computers](docs/img/03-ad-computers.png)
@@ -67,15 +72,19 @@ Lab virtual que replica, em escala reduzida, uma arquitetura corporativa: firewa
 **Bloqueio do Web Filter:**
 ![Bloqueio web](docs/img/05-bloqueio-web.png)
 
-> **PRINT PENDENTE** `docs/img/06-certificado-fortinet.png`: certificado de um site HTTPS emitido pelo Fortinet (campo *Issued by*), que comprova a inspeção SSL. Entra nesta seção, depois do bloqueio web.
+**Navegação HTTPS pela policy CLI-to-WAN (Google):**
+![Google](docs/img/06-google.jpeg)
 
-> **PRINT PENDENTE** `docs/img/07-logs.png`: logs de *Forward Traffic* e *Web Filter* no FortiGate.
+**Log do FortiGate com o bloqueio do facebook:**
+![Log](docs/img/07-log.jpeg)
 
-> **PRINT PENDENTE** `docs/img/08-ca.png`: console da CA (Enterprise Root CA).
+> **PRINT PENDENTE** `docs/img/08-certificado-fortinet.png`: certificado de um site HTTPS emitido pelo Fortinet (campo *Issued by*), que comprova a inspeção SSL.
 
-> **PRINT PENDENTE** `docs/img/09-gpo.png`: aba *Settings* da GPO com o certificado importado.
+> **PRINT PENDENTE** `docs/img/09-ca.png`: console da CA (Enterprise Root CA).
 
-> **PRINT PENDENTE** `docs/img/10-rede.png`: interfaces e DHCP do FortiGate, e `show vlan` do switch.
+> **PRINT PENDENTE** `docs/img/10-gpo.png`: aba *Settings* da GPO com o certificado importado.
+
+> **PRINT PENDENTE** `docs/img/11-rede.png`: interfaces e DHCP do FortiGate, e `show vlan` do switch.
 
 ## 4. Evolução futura
 
